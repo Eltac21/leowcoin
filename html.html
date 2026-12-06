@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeowCoin — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080e0b;
+  --panel:#101a14;
+  --panel2:#14231a;
+  --line:#21382a;
+  --green:#35d987;
+  --green2:#17a968;
+  --white:#f1f8f3;
+  --muted:#82968a;
+  --gold:#e5c779;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.app{min-height:100vh}
+.sidebar{
+  width:245px;position:fixed;inset:0 auto 0 0;
+  background:#0b130e;border-right:1px solid var(--line);
+  padding:28px 17px;display:flex;flex-direction:column;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 35px}
+.brand-icon{
+  width:40px;height:40px;border-radius:13px;
+  background:linear-gradient(145deg,#45e99a,#087b49);
+  display:grid;place-items:center;color:#06170e;
+  font:700 25px 'Space Grotesk';box-shadow:0 5px 25px #20c87835;
+}
+.brand-name{font:700 21px 'Space Grotesk';letter-spacing:-.7px}
+.brand-name span{color:var(--green)}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:#62776a;padding:0 12px 12px}
+.nav{display:grid;gap:6px}
+.nav button{
+  display:flex;align-items:center;gap:13px;width:100%;
+  border:1px solid transparent;border-radius:12px;
+  padding:13px 14px;background:transparent;color:#91a398;
+  text-align:left;font-size:13px;font-weight:600;transition:.2s;
+}
+.nav button:hover{background:#14231a;color:white}
+.nav button.active{
+  background:linear-gradient(90deg,#153d29,#12291d);
+  border-color:#24583b;color:#65e8a2;
+}
+.nav-icon{font-size:18px;width:21px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.support{
+  background:linear-gradient(145deg,#153523,#102319);
+  border:1px solid #285139;border-radius:15px;padding:17px;
+}
+.support strong{font-size:13px}
+.support p{color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px}
+.support button{
+  margin-top:13px;width:100%;padding:10px;border-radius:9px;
+  border:1px solid #356848;background:#1a3b28;color:#8ef0b8;font-size:11px;
+}
+.main{margin-left:245px;padding:0 38px 45px;max-width:1600px}
+.topbar{
+  height:86px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #1b2b21;margin-bottom:32px;
+}
+.page-heading{font:600 19px 'Space Grotesk'}
+.page-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.top-right{display:flex;align-items:center;gap:12px}
+.top-balance{
+  background:#111e16;border:1px solid var(--line);
+  padding:9px 13px;border-radius:11px;font-size:12px;
+}
+.top-balance span{color:var(--green);font-weight:700}
+.avatar{
+  height:39px;width:39px;border-radius:13px;background:#1d3828;
+  border:1px solid #315d40;display:grid;place-items:center;font-size:17px;
+}
+.content{max-width:1250px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px}
+.welcome h1{font:700 27px 'Space Grotesk';letter-spacing:-1px}
+.welcome p{color:var(--muted);font-size:12px;margin-top:7px}
+.date{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:17px}
+.card{
+  background:linear-gradient(145deg,#121f17,#0e1812);
+  border:1px solid var(--line);border-radius:17px;
+}
+.balance-card{
+  min-height:225px;padding:25px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 90% 15%,#1d704637,transparent 45%),
+  linear-gradient(125deg,#142c1d,#101b14 75%);
+}
+.balance-card:after{
+  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  border:1px solid #4bdc8c15;right:-60px;top:-85px;
+  box-shadow:0 0 0 25px #4bdc8c08,0 0 0 50px #4bdc8c05;
+}
+.eyebrow{font-size:10px;letter-spacing:1.6px;color:#9bb4a3;font-weight:700}
+.big-balance{
+  font:700 clamp(30px,4vw,43px) 'Space Grotesk';
+  letter-spacing:-1.7px;margin-top:15px;position:relative;z-index:1;
+}
+.big-balance small{font-size:20px;color:var(--green)}
+.usd{font-size:13px;color:#91ad9a;margin-top:7px}
+.balance-bottom{
+  display:flex;align-items:center;gap:10px;margin-top:24px;
+  position:relative;z-index:1;
+}
+.pill{
+  color:#6ee6a5;background:#17452c;border:1px solid #286440;
+  padding:6px 10px;border-radius:30px;font-size:10px;font-weight:700;
+}
+.balance-note{font-size:10px;color:#81988a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:18px;min-height:105px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{
+  height:32px;width:32px;border-radius:10px;background:#193b27;
+  display:grid;place-items:center;color:#70e8a7;font-size:15px;
+}
+.stat-label{font-size:10px;color:var(--muted)}
+.stat-value{font:700 21px 'Space Grotesk';margin-top:11px}
+.stat-caption{font-size:10px;color:#75dca1;margin-top:4px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:30px 0 14px;
+}
+.section-head h2{font:600 16px 'Space Grotesk'}
+.view-all{color:var(--green);font-size:11px;background:none;border:0}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.action{
+  padding:18px 14px;border:1px solid var(--line);border-radius:14px;
+  background:#101a14;color:white;text-align:left;transition:.2s;
+}
+.action:hover{transform:translateY(-3px);border-color:#3a8054;background:#14251a}
+.action-icon{
+  height:37px;width:37px;border-radius:11px;background:#1a3b27;
+  display:grid;place-items:center;font-size:17px;margin-bottom:14px;
+}
+.action strong{font-size:12px;display:block}
+.action small{color:var(--muted);font-size:10px;display:block;margin-top:5px}
+.lower{display:grid;grid-template-columns:1.35fr 1fr;gap:17px;margin-top:4px}
+.activity,.promo{padding:20px}
+.activity-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid #1c2b21;
+}
+.activity-row:last-child{border:0}
+.activity-left{display:flex;align-items:center;gap:11px}
+.activity-icon{
+  width:35px;height:35px;border-radius:11px;background:#1a3022;
+  display:grid;place-items:center
+}
+.activity-name{font-size:11px;font-weight:700}
+.activity-time{font-size:10px;color:var(--muted);margin-top:4px}
+.activity-amount{font-size:12px;color:var(--green);font-weight:700}
+.promo{
+  background:radial-gradient(ellipse at 100% 0%,#1d78452c,transparent 55%),#111d15;
+}
+.promo-tag{color:#70e7a5;font-size:10px;font-weight:700;letter-spacing:1px}
+.promo h3{font:700 20px 'Space Grotesk';margin-top:17px;line-height:1.3}
+.promo p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:9px}
+.primary{
+  border:0;border-radius:10px;padding:12px 16px;
+  background:linear-gradient(100deg,#43e696,#20b96e);
+  color:#062014;font-size:11px;font-weight:800;
+  box-shadow:0 5px 20px #2bc77b22;transition:.2s;
+}
+.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.promo .primary{margin-top:18px;width:100%}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-title{font:700 25px 'Space Grotesk';margin-bottom:7px}
+.page-description{font-size:12px;color:var(--muted);margin-bottom:24px}
+.task-card{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px;margin-bottom:12px;gap:15px;
+}
+.task-left{display:flex;align-items:center;gap:13px}
+.task-symbol{
+  width:43px;height:43px;border-radius:13px;background:#1a3b27;
+  display:grid;place-items:center;font-size:19px;
+}
+.task-name{font-size:13px;font-weight:700}
+.task-desc{font-size:10px;color:var(--muted);margin-top:5px}
+.task-reward{color:var(--green);font-size:12px;font-weight:700}
+.task-card button{padding:9px 13px;border:1px solid #356b48;background:#173624;color:#8beeb4;border-radius:9px;font-size:10px}
+.info-box{padding:19px;margin-top:15px;color:var(--muted);font-size:11px;line-height:1.7}
+.form-card{padding:22px;max-width:600px}
+.form-label{font-size:11px;color:#9aafa0;display:block;margin:17px 0 8px}
+.field{
+  width:100%;padding:13px 14px;border:1px solid #294333;
+  background:#0b1510;border-radius:10px;color:white;outline:none;
+}
+.field:focus{border-color:var(--green)}
+.form-card .primary{margin-top:18px}
+.invite-code{
+  padding:15px;border-radius:11px;background:#0b1510;border:1px dashed #3c7952;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:11px;color:#a8c6b3;margin-top:18px;
+}
+.copy-btn{background:#1b492e;color:#79e7a8;border:0;border-radius:8px;padding:9px 12px;font-size:10px}
+.profile-card{padding:23px;display:flex;align-items:center;gap:15px}
+.profile-big{height:58px;width:58px;border-radius:18px;background:#1c422b;display:grid;place-items:center;font-size:26px}
+.profile-card h3{font:600 17px 'Space Grotesk'}
+.profile-card p{color:var(--muted);font-size:11px;margin-top:5px}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  opacity:0;pointer-events:none;background:#173b27;border:1px solid #397a50;
+  padding:12px 18px;border-radius:11px;font-size:12px;z-index:30;
+  transition:.25s;box-shadow:0 8px 30px #0008;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-header{display:none}
+@media(max-width:900px){
+  .sidebar{width:205px}
+  .main{margin-left:205px;padding:0 23px 35px}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .lower{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .sidebar{display:none}
+  .main{margin:0;padding:0 16px 100px}
+  .topbar{height:70px;margin-bottom:23px}
+  .top-balance{padding:8px;font-size:10px}
+  .page-heading{font-size:16px}
+  .page-sub{font-size:9px}
+  .avatar{width:34px;height:34px}
+  .welcome h1{font-size:22px}
+  .date{display:none}
+  .balance-card{padding:21px;min-height:205px}
+  .stats{grid-template-columns:1fr 1fr}
+  .actions{grid-template-columns:1fr 1fr}
+  .action{padding:15px 12px}
+  .lower{grid-template-columns:1fr}
+  .bottom-nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:20;
+    display:flex;justify-content:space-around;align-items:center;
+    padding:10px 3px calc(12px + env(safe-area-inset-bottom));
+    background:#0b140e;border-top:1px solid #263a2c;
+  }
+  .bottom-nav button{
+    border:0;background:transparent;color:#81958a;
+    display:grid;justify-items:center;gap:4px;font-size:9px;min-width:45px;
+  }
+  .bottom-nav button span{font-size:18px}
+  .bottom-nav button.active{color:var(--green)}
+}
+@media(min-width:651px){.bottom-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">L</div>
+    <div class="brand-name">Leow<span>Coin</span></div>
+  </div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+    <button data-page="tasks"><span class="nav-icon">▦</span>Tasks</button>
+    <button data-page="balance"><span class="nav-icon">◈</span>Balance</button>
+    <button data-page="transfer"><span class="nav-icon">⇄</span>Transfer</button>
+    <button data-page="invite"><span class="nav-icon">♧</span>Invite Friends</button>
+    <button data-page="account"><span class="nav-icon">◉</span>My Account</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="support">
+      <strong>Need assistance?</strong>
+      <p>Visit our community for updates and announcements.</p>
+      <button onclick="notify('Community link will be added later.')">Visit Community ↗</button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div>
+    <div class="page-heading" id="heading">Dashboard</div>
+    <div class="page-sub">Welcome to your LeowCoin workspace</div>
+  </div>
+  <div class="top-right">
+    <div class="top-balance">🪙 <span id="topCoins">0</span></div>
+    <div class="top-balance"><span id="topUsd">$0.0000</span></div>
+    <div class="avatar">👤</div>
+  </div>
+</header>
+
+<div class="content">
+<section class="page active" id="home">
+  <div class="welcome">
+    <div>
+      <h1>Welcome back! <span style="color:var(--green)">✦</span></h1>
+      <p>Here is what's happening with your account today.</p>
+    </div>
+    <div class="date">LEOWCOIN DASHBOARD</div>
+  </div>
+
+  <div class="grid">
+    <div class="card balance-card">
+      <div class="eyebrow">TOTAL COIN BALANCE</div>
+      <div class="big-balance"><span id="mainCoins">0</span> <small>🪙</small></div>
+      <div class="usd">≈ <span id="mainUsd">$0.0000</span> USD</div>
+      <div class="balance-bottom">
+        <span class="pill">● Demo account</span>
+        <span class="balance-note">Your virtual rewards overview</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="card stat">
+        <div class="stat-top"><span class="stat-label">Today's rewards</span><span class="stat-icon">✦</span></div>
+        <div class="stat-value" id="todayRewards">0</div>
+        <div class="stat-caption">Virtual coins</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-top"><span class="stat-label">Completed tasks</span><span class="stat-icon">✓</span></div>
+        <div class="stat-value">0</div>
+        <div class="stat-caption">Start exploring</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-top"><span class="stat-label">Referrals</span><span class="stat-icon">♧</span></div>
+        <div class="stat-value">0</div>
+        <div class="stat-caption">Friends invited</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-top"><span class="stat-label">Account status</span><span class="stat-icon">◈</span></div>
+        <div class="stat-value" style="font-size:17px">Active</div>
+        <div class="stat-caption">Preview mode</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Quick Actions</h2></div>
+  <div class="actions">
+    <button class="action" onclick="showPage('tasks')"><div class="action-icon">▦</div><strong>Explore Tasks</strong><small>Discover rewards</small></button>
+    <button class="action" onclick="showPage('balance')"><div class="action-icon">◈</div><strong>My Balance</strong><small>View your coins</small></button>
+    <button class="action" onclick="showPage('invite')"><div class="action-icon">♧</div><strong>Invite Friends</strong><small>Share LeowCoin</small></button>
+    <button class="action" onclick="showPage('account')"><div class="action-icon">◉</div><strong>My Account</strong><small>Profile & history</small></button>
+  </div>
+
+  <div class="lower">
+    <div>
+      <div class="section-head"><h2>Recent Activity</h2><button class="view-all" onclick="showPage('account')">View all →</button></div>
+      <div class="card activity" id="activity">
+        <div style="text-align:center;padding:25px 5px;color:var(--muted);font-size:11px">No activity yet. Your demo activity will appear here.</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head"><h2>Featured</h2></div>
+      <div class="card promo">
+        <div class="promo-tag">✦ LEOWCOIN PREVIEW</div>
+        <h3>Small actions.<br>Big possibilities.</h3>
+        <p>Explore the LeowCoin experience, discover tasks and learn how the reward system works.</p>
+        <button class="primary" onclick="showPage('tasks')">Explore Tasks →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="tasks">
+  <h1 class="page-title">Explore Tasks</h1>
+  <p class="page-description">Complete activities and discover virtual rewards.</p>
+  <div class="card task-card">
+    <div class="task-left"><div class="task-symbol">📢</div><div><div class="task-name">Join our community</div><div class="task-desc">Official channel task · Coming soon</div></div></div>
+    <div style="text-align:right"><div class="task-reward">+200 🪙</div><button onclick="notify('This task is not configured yet.')">Unavailable</button></div>
+  </div>
+  <div class="card task-card">
+    <div class="task-left"><div class="task-symbol">🎬</div><div><div class="task-name">Watch a rewarded ad</div><div class="task-desc">Ad integration not connected</div></div></div>
+    <div style="text-align:right"><div class="task-reward">+100 🪙</div><button onclick="notify('Real ad rewards are not connected.')">Coming soon</button></div>
+  </div>
+  <div class="card info-box">Tasks will be activated after the official channel and reward verification system are configured. No real rewards are issued in this preview.</div>
+</section>
+
+<section class="page" id="balance">
+  <h1 class="page-title">My Balance</h1>
+  <p class="page-description">A clear overview of your virtual LeowCoin balance.</p>
+  <div class="card balance-card">
+    <div class="eyebrow">AVAILABLE DEMO COINS</div>
+    <div class="big-balance"><span id="balanceCoins">0</span> <small>🪙</small></div>
+    <div class="usd">≈ <span id="balanceUsd">$0.0000</span> USD</div>
+  </div>
+  <div class="section-head"><h2>Conversion Information</h2></div>
+  <div class="card info-box">
+    <p>Exchange rate: <strong style="color:white">100,000 Coins = $1.00</strong></p>
+    <p style="margin-top:9px">Minimum displayed conversion threshold: <strong style="color:white">10,000 Coins</strong></p>
+    <p style="margin-top:9px">These are illustrative values for the demo only, not redeemable funds.</p>
+  </div>
+</section>
+
+<section class="page" id="transfer">
+  <h1 class="page-title">Transfer</h1>
+  <p class="page-description">Transfer features are not enabled in this preview.</p>
+  <div class="card form-card">
+    <div class="task-symbol">⇄</div>
+    <h2 style="font:600 18px 'Space Grotesk';margin-top:15px">Transfer Center</h2>
+    <p style="color:var(--muted);font-size:11px;line-height:1.7;margin-top:8px">This section is reserved for future account features. No wallet addresses or payment details are collected in this demo.</p>
+    <button class="primary" onclick="notify('Transfer is currently in preview mode.')">Preview only</button>
+  </div>
+</section>
+
+<section class="page" id="invite">
+  <h1 class="page-title">Invite Friends</h1>
+  <p class="page-description">Your community starts with one invitation.</p>
+  <div class="card form-card">
+    <div class="task-symbol">♧</div>
+    <h2 style="font:600 19px 'Space Grotesk';margin-top:15px">Grow with LeowCoin</h2>
+    <p style="color:var(--muted);font-size:11px;line-height:1.7;margin-top:8px">Your personal referral link will appear here after Telegram integration.</p>
+    <div class="invite-code"><span>Referral link coming soon</span><button class="copy-btn" onclick="notify('Referral link is not available yet.')">Copy</button></div>
+    <div class="info-box">Referral tracking and demo rewards will be configured on the secure backend.</div>
+  </div>
+</section>
+
+<section class="page" id="account">
+  <h1 class="page-title">My Account</h1>
+  <p class="page-description">Your profile and account information.</p>
+  <div class="card profile-card">
+    <div class="profile-big">👤</div>
+    <div><h3>LeowCoin Member</h3><p>Telegram profile · Awaiting connection</p></div>
+  </div>
+  <div class="section-head"><h2>Account Details</h2></div>
+  <div class="card info-box">
+    <p style="display:flex;justify-content:space-between"><span>Account type</span><strong style="color:white">Demo</strong></p>
+    <p style="display:flex;justify-content:space-between;margin-top:15px"><span>Telegram connection</span><strong style="color:var(--gold)">Pending</strong></p>
+    <p style="display:flex;justify-content:space-between;margin-top:15px"><span>Transaction history</span><strong style="color:white">No records</strong></p>
+  </div>
+</section>
+</div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button>
+  <button data-page="tasks"><span>▦</span>Tasks</button>
+  <button data-page="balance"><span>◈</span>Balance</button>
+  <button data-page="transfer"><span>⇄</span>Transfer</button>
+  <button data-page="invite"><span>♧</span>Invite</button>
+  <button data-page="account"><span>◉</span>Account</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const titles = {
+  home:'Dashboard',tasks:'Tasks',balance:'Balance',
+  transfer:'Transfer',invite:'Invite Friends',account:'My Account'
+};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===id);
+  });
+  document.getElementById('heading').textContent=titles[id];
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-page]').forEach(button=>{
+  button.addEventListener('click',()=>showPage(button.dataset.page));
+});
+
+let toastTimer;
+function notify(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+</script>
+</body>
+</html>
